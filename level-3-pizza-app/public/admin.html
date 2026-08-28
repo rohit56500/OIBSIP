@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — PizzaNow Inventory &amp; Order Management</title>
+  <meta name="description" content="Dedicated Admin management portal for PizzaNow inventory threshold alerts, order status processing, and stock levels.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background:#07090e;">
+
+  <!-- Admin Navbar -->
+  <header class="navbar" style="border-bottom: 2px solid #7c3aed;">
+    <div class="container nav-container">
+      <a href="admin.html" class="brand-logo">
+        <span class="logo-pizza">🛡️</span>
+        <span>PizzaNow <span style="color:#a855f7;">Admin Command</span></span>
+      </a>
+
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <a href="index.html" class="btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">
+          ← View Storefront
+        </a>
+        <div id="admin-user-badge" style="display:none;" class="user-profile-badge">
+          <span>👑</span>
+          <strong id="admin-name-display">System Admin</strong>
+        </div>
+        <button id="btn-admin-logout" style="display:none;" class="btn-secondary" onclick="logoutAdmin()">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-layout">
+
+    <!-- ─── 1. ADMIN LOGIN VIEW (If not logged in) ───────────────────────── -->
+    <div id="admin-login-container" style="max-width:420px; margin:4rem auto 0; background:var(--bg-card); padding:2.5rem; border-radius:var(--radius-lg); border:1px solid var(--border-subtle); box-shadow:var(--shadow-card);">
+      <div style="text-align:center; margin-bottom:1.75rem;">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔐</div>
+        <h2 style="font-size:1.5rem; font-weight:800;">Admin Authorization</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">
+          Restricted administrative access. Separate from user accounts.
+        </p>
+      </div>
+
+      <div id="admin-login-alert" class="form-alert"></div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-email">Admin Email</label>
+          <input type="email" id="admin-email" class="form-input" value="admin@pizzanow.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-pass">Password</label>
+          <input type="password" id="admin-pass" class="form-input" value="Admin@1234" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.85rem; background:linear-gradient(135deg, #7c3aed, #9333ea);">
+          Authenticate as Admin
+        </button>
+      </form>
+      <div style="margin-top:1.25rem; font-size:0.78rem; color:var(--text-dim); text-align:center;">
+        Pre-configured Admin: <code>admin@pizzanow.com</code> / <code>Admin@1234</code>
+      </div>
+    </div>
+
+    <!-- ─── 2. ADMIN DASHBOARD PANELS (If authenticated) ──────────────────── -->
+    <div id="admin-portal-content" style="display:none;">
+
+      <!-- Header Card with Metric Pills & Tab Navigation -->
+      <div class="admin-header-card">
+        <div>
+          <span class="hero-tag" style="background:rgba(124,58,237,0.15); color:#a855f7; border-color:rgba(124,58,237,0.3);">
+            SYSTEM TELEMETRY ACTIVE
+          </span>
+          <h1 class="section-title">Control Center</h1>
+          <p class="section-desc">Manage ingredients stock levels, trigger automated notifications, and update real-time order states.</p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div class="admin-nav-tabs">
+            <button class="admin-tab-btn active" id="tab-btn-inventory" onclick="switchAdminTab('inventory')">
+              📦 Inventory Management
+            </button>
+            <button class="admin-tab-btn" id="tab-btn-orders" onclick="switchAdminTab('orders')">
+              📋 Live Orders Queue (<span id="admin-orders-count">0</span>)
+            </button>
+            <button class="admin-tab-btn" id="tab-btn-alerts" onclick="switchAdminTab('alerts')">
+              🚨 Stock Alerts Log (<span id="admin-alerts-count">0</span>)
+            </button>
+          </div>
+
+          <button class="btn-primary" onclick="triggerStockScan()" style="background:#7c3aed; font-size:0.8rem; padding:0.5rem 0.9rem;">
+            ⚡ Trigger Stock Scan
+          </button>
+        </div>
+      </div>
+
+      <!-- ─── TAB 1: INVENTORY MANAGEMENT ───────────────────────────────── -->
+      <div id="admin-tab-inventory">
+
+        <!-- Category 1: Bases -->
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">🍕 Pizza Bases (5 Options)</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-decremented on each order</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Base Name</th>
+                <th>Price</th>
+                <th>Current Stock</th>
+                <th>Threshold Alert</th>
+                <th>Stock Status</th>
+                <th>Adjust Stock</th>
+              </tr>
+            </thead>
+            <tbody id="table-bases-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Category 2: Sauces -->
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">🍅 Sauces (5 Options)</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-decremented on each order</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sauce Name</th>
+                <th>Price</th>
+                <th>Current Stock</th>
+                <th>Threshold Alert</th>
+                <th>Stock Status</th>
+                <th>Adjust Stock</th>
+              </tr>
+            </thead>
+            <tbody id="table-sauces-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Category 3: Cheeses -->
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">🧀 Cheeses (5 Varieties)</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-decremented on each order</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cheese Name</th>
+                <th>Price</th>
+                <th>Current Stock</th>
+                <th>Threshold Alert</th>
+                <th>Stock Status</th>
+                <th>Adjust Stock</th>
+              </tr>
+            </thead>
+            <tbody id="table-cheeses-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Category 4: Vegetables -->
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">🥦 Vegetable Toppings</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Auto-decremented on each order</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Vegetable Name</th>
+                <th>Price</th>
+                <th>Current Stock</th>
+                <th>Threshold Alert</th>
+                <th>Stock Status</th>
+                <th>Adjust Stock</th>
+              </tr>
+            </thead>
+            <tbody id="table-veggies-body"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- ─── TAB 2: LIVE ORDERS MANAGEMENT QUEUE ───────────────────────── -->
+      <div id="admin-tab-orders" style="display:none;">
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">📋 All Customer Orders &amp; Live Status Control</h3>
+            <span style="font-size:0.8rem; color:#10b981;">● Status updates instantly push to customer tracking screen</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Details</th>
+                <th>Items Ordered</th>
+                <th>Total Paid</th>
+                <th>Payment ID</th>
+                <th>Live Status Control</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="table-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── TAB 3: STOCK ALERTS & EMAIL NOTIFICATION LOG ──────────────── -->
+      <div id="admin-tab-alerts" style="display:none;">
+        <div class="data-table-container">
+          <div style="padding:1.25rem 1.5rem; background:var(--bg-surface); border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:1.1rem; font-weight:800; color:#fff;">🚨 Node-Cron &amp; Nodemailer Dispatched Alerts</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Scheduled every 2 minutes for items &le; threshold</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Alert Time</th>
+                <th>Category</th>
+                <th>Ingredient</th>
+                <th>Stock at Alert</th>
+                <th>Safety Threshold</th>
+                <th>Dispatched To</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="table-alerts-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    // ─── ADMIN SCRIPT LOGIC ──────────────────────────────────────────────────
+    let adminToken = localStorage.getItem('pizzanow_admin_token') || null;
+    let adminUser = JSON.parse(localStorage.getItem('pizzanow_admin_user')) || null;
+
+    const dom = {
+      loginContainer: document.getElementById('admin-login-container'),
+      portalContent: document.getElementById('admin-portal-content'),
+      loginForm: document.getElementById('admin-login-form'),
+      loginAlert: document.getElementById('admin-login-alert'),
+      adminNameDisplay: document.getElementById('admin-name-display'),
+      adminUserBadge: document.getElementById('admin-user-badge'),
+      btnAdminLogout: document.getElementById('btn-admin-logout'),
+      // Tables
+      tableBases: document.getElementById('table-bases-body'),
+      tableSauces: document.getElementById('table-sauces-body'),
+      tableCheeses: document.getElementById('table-cheeses-body'),
+      tableVeggies: document.getElementById('table-veggies-body'),
+      tableOrders: document.getElementById('table-orders-body'),
+      tableAlerts: document.getElementById('table-alerts-body'),
+      // Badges
+      ordersCount: document.getElementById('admin-orders-count'),
+      alertsCount: document.getElementById('admin-alerts-count')
+    };
+
+    async function initAdmin() {
+      if (adminToken && adminUser?.role === 'admin') {
+        showPortal();
+        await loadAdminData();
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      dom.loginContainer.style.display = 'block';
+      dom.portalContent.style.display = 'none';
+      dom.adminUserBadge.style.display = 'none';
+      dom.btnAdminLogout.style.display = 'none';
+    }
+
+    function showPortal() {
+      dom.loginContainer.style.display = 'none';
+      dom.portalContent.style.display = 'block';
+      dom.adminUserBadge.style.display = 'flex';
+      dom.btnAdminLogout.style.display = 'block';
+      dom.adminNameDisplay.textContent = adminUser.name;
+    }
+
+    dom.loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value;
+      const password = document.getElementById('admin-pass').value;
+
+      try {
+        const res = await fetch('/api/auth/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          adminToken = data.token;
+          adminUser = data.user;
+          localStorage.setItem('pizzanow_admin_token', adminToken);
+          localStorage.setItem('pizzanow_admin_user', JSON.stringify(adminUser));
+          showPortal();
+          await loadAdminData();
+        } else {
+          dom.loginAlert.className = 'form-alert error';
+          dom.loginAlert.textContent = data.message;
+        }
+      } catch (err) {
+        dom.loginAlert.className = 'form-alert error';
+        dom.loginAlert.textContent = 'Server connection failed.';
+      }
+    });
+
+    function logoutAdmin() {
+      adminToken = null;
+      adminUser = null;
+      localStorage.removeItem('pizzanow_admin_token');
+      localStorage.removeItem('pizzanow_admin_user');
+      showLogin();
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('tab-btn-inventory').classList.toggle('active', tab === 'inventory');
+      document.getElementById('tab-btn-orders').classList.toggle('active', tab === 'orders');
+      document.getElementById('tab-btn-alerts').classList.toggle('active', tab === 'alerts');
+
+      document.getElementById('admin-tab-inventory').style.display = tab === 'inventory' ? 'block' : 'none';
+      document.getElementById('admin-tab-orders').style.display = tab === 'orders' ? 'block' : 'none';
+      document.getElementById('admin-tab-alerts').style.display = tab === 'alerts' ? 'block' : 'none';
+    }
+
+    async function loadAdminData() {
+      await loadInventoryTables();
+      await loadOrdersTable();
+      await loadAlertsTable();
+    }
+
+    // 1. Load Inventory
+    async function loadInventoryTables() {
+      const res = await fetch('/api/inventory');
+      const data = await res.json();
+      if (!data.success) return;
+
+      const { bases, sauces, cheeses, vegetables } = data.inventory;
+
+      renderCategoryTable(dom.tableBases, 'bases', bases);
+      renderCategoryTable(dom.tableSauces, 'sauces', sauces);
+      renderCategoryTable(dom.tableCheeses, 'cheeses', cheeses);
+      renderCategoryTable(dom.tableVeggies, 'vegetables', vegetables);
+    }
+
+    function renderCategoryTable(tbody, category, items) {
+      tbody.innerHTML = items.map(item => {
+        const isLow = item.stock <= item.threshold;
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td>₹${item.price}</td>
+            <td><strong style="font-size:1.05rem; color:${isLow ? '#ef4444' : '#fff'};">${item.stock} units</strong></td>
+            <td>
+              <input type="number" value="${item.threshold}" min="1" max="100" style="width:60px; background:var(--bg-input); border:1px solid var(--border-subtle); color:#fff; border-radius:4px; padding:2px 6px;"
+                     onchange="updateItemThreshold('${category}', '${item.id}', this.value)" />
+            </td>
+            <td>
+              <span class="stock-status-pill ${isLow ? 'low' : 'ok'}">
+                ${isLow ? '⚠️ LOW STOCK' : '✓ IN STOCK'}
+              </span>
+            </td>
+            <td>
+              <div class="stock-controls">
+                <button class="btn-ctrl" onclick="adjustStock('${category}', '${item.id}', -5)" title="Subtract 5">-5</button>
+                <button class="btn-ctrl" onclick="adjustStock('${category}', '${item.id}', -1)" title="Subtract 1">-1</button>
+                <button class="btn-ctrl" onclick="adjustStock('${category}', '${item.id}', 1)" title="Add 1">+1</button>
+                <button class="btn-ctrl" onclick="adjustStock('${category}', '${item.id}', 5)" title="Add 5">+5</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function adjustStock(category, id, delta) {
+      try {
+        const res = await fetch(`/api/inventory/${category}/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify({ delta })
+        });
+        const data = await res.json();
+        if (data.success) {
+          await loadInventoryTables();
+          await loadAlertsTable();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function updateItemThreshold(category, id, thresholdVal) {
+      try {
+        await fetch(`/api/inventory/${category}/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify({ threshold: parseInt(thresholdVal) })
+        });
+        await loadInventoryTables();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function triggerStockScan() {
+      try {
+        const res = await fetch('/api/inventory/trigger-check', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        const data = await res.json();
+        alert(data.message);
+        await loadAlertsTable();
+        await loadInventoryTables();
+      } catch (err) {
+        alert('Stock scan failed.');
+      }
+    }
+
+    // 2. Load Orders
+    async function loadOrdersTable() {
+      try {
+        const res = await fetch('/api/orders/admin/all', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        const data = await res.json();
+        if (!data.success) return;
+
+        dom.ordersCount.textContent = data.orders.length;
+
+        dom.tableOrders.innerHTML = data.orders.map(order => `
+          <tr>
+            <td><strong style="color:#f43f5e;">#${order.id}</strong></td>
+            <td>
+              <strong>${order.customerName}</strong><br>
+              <span style="font-size:0.75rem; color:var(--text-muted);">${order.deliveryAddress}</span>
+            </td>
+            <td>
+              <div style="font-size:0.8rem;">
+                ${order.items.map(i => `• ${i.name} x ${i.quantity || 1}`).join('<br>')}
+              </div>
+            </td>
+            <td><strong>₹${order.totalAmount}</strong></td>
+            <td><code style="font-size:0.75rem;">${order.paymentId}</code></td>
+            <td>
+              <select class="status-dropdown" onchange="updateOrderStatus('${order.id}', this.value)">
+                <option value="Order Received" ${order.status === 'Order Received' ? 'selected' : ''}>📝 Order Received</option>
+                <option value="In Kitchen" ${order.status === 'In Kitchen' ? 'selected' : ''}>👨‍🍳 In Kitchen</option>
+                <option value="Sent to Delivery" ${order.status === 'Sent to Delivery' ? 'selected' : ''}>🛵 Sent to Delivery</option>
+                <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>🍕 Delivered</option>
+              </select>
+            </td>
+            <td><span style="font-size:0.75rem; color:var(--text-muted);">${new Date(order.createdAt).toLocaleTimeString()}</span></td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading orders:', err);
+      }
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      try {
+        const res = await fetch(`/api/orders/admin/${orderId}/status`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${adminToken}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (data.success) {
+          await loadOrdersTable();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // 3. Load Alerts
+    async function loadAlertsTable() {
+      try {
+        const res = await fetch('/api/inventory/notifications', {
+          headers: { 'Authorization': `Bearer ${adminToken}` }
+        });
+        const data = await res.json();
+        if (!data.success) return;
+
+        dom.alertsCount.textContent = data.notifications.length;
+
+        if (data.notifications.length === 0) {
+          dom.tableAlerts.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">No low-stock alerts triggered yet. All stocks above threshold.</td></tr>`;
+          return;
+        }
+
+        dom.tableAlerts.innerHTML = data.notifications.map(notif => `
+          <tr>
+            <td>${new Date(notif.timestamp).toLocaleString()}</td>
+            <td><span class="ing-pill">${notif.category?.toUpperCase()}</span></td>
+            <td><strong>${notif.item}</strong></td>
+            <td><span style="color:#ef4444; font-weight:bold;">${notif.currentStock} units</span></td>
+            <td>${notif.threshold} units</td>
+            <td><code>${notif.sentTo}</code></td>
+            <td>
+              <span class="stock-status-pill low">🚨 Emailed Admin (Nodemailer)</span>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Auto-refresh admin tables every 6 seconds
+    setInterval(() => {
+      if (adminToken) {
+        loadOrdersTable();
+        loadInventoryTables();
+      }
+    }, 6000);
+
+    document.addEventListener('DOMContentLoaded', initAdmin);
+  </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PizzaNow — Full-Stack Artisan Pizza Delivery</title>
+  <meta name="description" content="Order handcrafted signature pizzas or build your custom pizza with real-time tracking, live inventory, and Razorpay test checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-pizza">🍕</span>
+        <span>Pizza<span>Now</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#menu" class="nav-link">Signature Menu</a></li>
+          <li><a href="#builder" class="nav-link">Custom Builder</a></li>
+          <li><a href="#tracking" class="nav-link">Live Tracker</a></li>
+          <li><a href="admin.html" class="nav-link" style="color:#8b5cf6;">🛡️ Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-cart" onclick="openCartModal()" id="nav-cart-btn">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </button>
+
+        <div id="user-nav-area">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-tag">🔥 Fresh Woodfired Slices in 30 Mins</div>
+      <h1 class="hero-title">
+        Handcrafted Artisan Pizzas <br>
+        <span class="gradient-text">Built Exactly Your Way</span>
+      </h1>
+      <p class="hero-subtitle">
+        Pick from our chef's signature recipe collection or construct your personalized pizza step-by-step with live inventory availability and real-time kitchen tracking.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#builder" class="btn-primary" style="font-size:1rem; padding:0.75rem 1.6rem;">
+          <span>🎨 Build Custom Pizza</span>
+        </a>
+        <a href="#menu" class="btn-secondary" style="font-size:1rem; padding:0.75rem 1.6rem;">
+          <span>📋 View Signature Menu</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Real-Time Order Tracking Section (Visible when active order exists) -->
+    <section class="tracker-container" id="order-tracking-section" style="display:none; scroll-margin-top: 5rem;">
+      <div class="tracker-header">
+        <div>
+          <span class="hero-tag" style="margin-bottom:0.4rem;">LIVE KITCHEN TELEMETRY</span>
+          <h2 class="section-title">Order Status: <span id="tracking-order-id">#ORD-XXXX</span></h2>
+          <p class="section-desc">Customer: <strong id="tracking-customer-name">User</strong> • <span id="tracking-estimated-time">Baking in progress…</span></p>
+        </div>
+        <div>
+          <span class="stock-status-pill ok" style="font-size:0.85rem; padding:0.4rem 0.9rem;">
+            ● Live Polling (3s refresh)
+          </span>
+        </div>
+      </div>
+
+      <!-- 4-Stage Visual Progress Bar -->
+      <div class="progress-track-bar">
+        <!-- Stage 1 -->
+        <div class="progress-step" id="step-received">
+          <div class="progress-step-icon">📝</div>
+          <div class="progress-step-title">Order Received</div>
+          <div class="progress-step-time">Payment Verified</div>
+        </div>
+        <!-- Stage 2 -->
+        <div class="progress-step" id="step-kitchen">
+          <div class="progress-step-icon">👨‍🍳</div>
+          <div class="progress-step-title">In Kitchen</div>
+          <div class="progress-step-time">Woodfire Oven</div>
+        </div>
+        <!-- Stage 3 -->
+        <div class="progress-step" id="step-delivery">
+          <div class="progress-step-icon">🛵</div>
+          <div class="progress-step-title">Sent to Delivery</div>
+          <div class="progress-step-time">Rider Dispatched</div>
+        </div>
+        <!-- Stage 4 -->
+        <div class="progress-step" id="step-delivered">
+          <div class="progress-step-icon">🍕</div>
+          <div class="progress-step-title">Delivered</div>
+          <div class="progress-step-time">Enjoy your slice!</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-input); padding:1.25rem; border-radius:var(--radius-md); margin-top:1.5rem;">
+        <h4 style="font-size:0.85rem; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.5rem;">Items in this order:</h4>
+        <div id="tracking-items-summary"></div>
+      </div>
+    </section>
+
+    <!-- Signature Menu Section -->
+    <section id="menu" style="scroll-margin-top: 5rem;">
+      <div class="section-header">
+        <div>
+          <span class="hero-tag">CHEF SELECTIONS</span>
+          <h2 class="section-title">Signature Pizzas</h2>
+          <p class="section-desc">Our bestselling gourmet recipes, baked fresh with premium ingredients.</p>
+        </div>
+      </div>
+
+      <div class="pizzas-grid" id="signature-pizzas-grid">
+        <!-- Populated via app.js -->
+      </div>
+    </section>
+
+    <!-- Custom Pizza Builder Section -->
+    <section class="builder-section" id="builder" style="scroll-margin-top: 5rem;">
+      <div class="section-header">
+        <div>
+          <span class="hero-tag">INTERACTIVE WORKSHOP</span>
+          <h2 class="section-title">Custom Pizza Builder Flow</h2>
+          <p class="section-desc">Create your customized pizza in 4 interactive steps with live price calculation.</p>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+
+        <!-- Steps Selector & Options -->
+        <div class="builder-steps-container">
+
+          <!-- Step Indicators -->
+          <div class="step-indicator-bar">
+            <div class="step-item active" data-step="1" onclick="setBuilderStep(1)">
+              <div class="step-num">1</div>
+              <div class="step-label">Base (5 options)</div>
+            </div>
+            <div class="step-item" data-step="2" onclick="setBuilderStep(2)">
+              <div class="step-num">2</div>
+              <div class="step-label">Sauce (5 options)</div>
+            </div>
+            <div class="step-item" data-step="3" onclick="setBuilderStep(3)">
+              <div class="step-num">3</div>
+              <div class="step-label">Cheese</div>
+            </div>
+            <div class="step-item" data-step="4" onclick="setBuilderStep(4)">
+              <div class="step-num">4</div>
+              <div class="step-label">Vegetables</div>
+            </div>
+          </div>
+
+          <!-- STEP 1: PIZZA BASE -->
+          <div class="builder-step-panel active" data-step="1">
+            <h3 class="step-title">Step 1: Choose Your Pizza Base</h3>
+            <p class="step-instruction">Select 1 base crust (5 handcrafted options available with live stock tracking):</p>
+            <div class="options-grid" id="options-bases"></div>
+            <div class="step-nav-buttons">
+              <span></span>
+              <button class="btn-primary" onclick="setBuilderStep(2)">Next: Choose Sauce →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: SAUCE -->
+          <div class="builder-step-panel" data-step="2">
+            <h3 class="step-title">Step 2: Choose Your Sauce</h3>
+            <p class="step-instruction">Select 1 savory sauce base (5 distinct varieties):</p>
+            <div class="options-grid" id="options-sauces"></div>
+            <div class="step-nav-buttons">
+              <button class="btn-secondary" onclick="setBuilderStep(1)">← Back to Base</button>
+              <button class="btn-primary" onclick="setBuilderStep(3)">Next: Choose Cheese →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: CHEESE TYPE -->
+          <div class="builder-step-panel" data-step="3">
+            <h3 class="step-title">Step 3: Choose Your Cheese Type</h3>
+            <p class="step-instruction">Select your favorite cheese variety (including vegan & aged options):</p>
+            <div class="options-grid" id="options-cheeses"></div>
+            <div class="step-nav-buttons">
+              <button class="btn-secondary" onclick="setBuilderStep(2)">← Back to Sauce</button>
+              <button class="btn-primary" onclick="setBuilderStep(4)">Next: Choose Vegetables →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: VEGETABLES (MULTI-SELECT) -->
+          <div class="builder-step-panel" data-step="4">
+            <h3 class="step-title">Step 4: Choose Vegetables (Multiple Select)</h3>
+            <p class="step-instruction">Click any vegetable toppings to toggle them onto your pizza:</p>
+            <div class="options-grid" id="options-veggies"></div>
+            <div class="step-nav-buttons">
+              <button class="btn-secondary" onclick="setBuilderStep(3)">← Back to Cheese</button>
+              <button class="btn-primary" onclick="addCustomPizzaToCart()">
+                <span>+ Add Custom Pizza to Cart</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Live Pizza Preview & Recipe Breakdown -->
+        <div class="builder-preview-card">
+          <div class="live-pizza-visual">🍕</div>
+          <h3 class="summary-title">Your Custom Creation</h3>
+
+          <ul class="custom-specs-list">
+            <li class="custom-spec-item">
+              <span class="spec-label">Base Crust:</span>
+              <span class="spec-val" id="spec-base">Thin Crust</span>
+            </li>
+            <li class="custom-spec-item">
+              <span class="spec-label">Sauce:</span>
+              <span class="spec-val" id="spec-sauce">Classic Marinara</span>
+            </li>
+            <li class="custom-spec-item">
+              <span class="spec-label">Cheese:</span>
+              <span class="spec-val" id="spec-cheese">Mozzarella</span>
+            </li>
+            <li class="custom-spec-item">
+              <span class="spec-label">Vegetables:</span>
+              <span class="spec-val" id="spec-veggies">Bell Peppers, Olives</span>
+            </li>
+          </ul>
+
+          <div class="live-total-row">
+            <span class="live-total-label">Calculated Price:</span>
+            <span class="live-total-amount" id="builder-total-amount">₹0</span>
+          </div>
+
+          <button class="btn-primary" id="btn-add-custom-to-cart" onclick="addCustomPizzaToCart()" style="width:100%; justify-content:center; padding:0.85rem;">
+            <span>+ Add to Cart &amp; Checkout</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart & Checkout Modal Drawer -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" onclick="closeCartModal()">✕</button>
+      <div class="modal-header">
+        <h3 class="modal-title">Your Order Cart 🛒</h3>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-list">
+        <!-- Populated via app.js -->
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="delivery-address-input">Delivery Address *</label>
+        <textarea id="delivery-address-input" class="form-input" rows="2" placeholder="Street, Flat No., City, Pincode" style="resize:vertical;">Kathmandu, Nepal / Delivery Hub 4</textarea>
+      </div>
+
+      <!-- Cost Breakdown -->
+      <div class="checkout-summary-box">
+        <div class="checkout-line">
+          <span>Items Subtotal:</span>
+          <span id="subtotal-amount">₹0</span>
+        </div>
+        <div class="checkout-line">
+          <span>GST (5%):</span>
+          <span id="tax-amount">₹0</span>
+        </div>
+        <div class="checkout-line">
+          <span>Delivery Fee:</span>
+          <span id="delivery-amount">₹40</span>
+        </div>
+        <div class="checkout-line total">
+          <span>Grand Total:</span>
+          <span id="grand-total-amount">₹0</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-razorpay-checkout" onclick="proceedToRazorpayCheckout()" style="width:100%; justify-content:center; padding:0.9rem; font-size:1rem;">
+        💳 Pay with Razorpay (Test Mode)
+      </button>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login / Register / Forgot Password) -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content" style="max-width:440px;">
+      <button class="modal-close-btn" onclick="closeAuthModal()">✕</button>
+
+      <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; border-bottom:1px solid var(--border-subtle); padding-bottom:0.75rem;">
+        <button class="admin-tab-btn active" id="login-tab-btn" onclick="switchAuthTab('login')">Log In</button>
+        <button class="admin-tab-btn" id="register-tab-btn" onclick="switchAuthTab('register')">Register</button>
+        <button class="admin-tab-btn" id="forgot-tab-btn" onclick="switchAuthTab('forgot')">Forgot Password</button>
+      </div>
+
+      <div id="auth-alert" class="form-alert"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="rohit@example.com" value="rohit@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" value="Rohit@1234" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.8rem;">
+          Log In with JWT
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="e.g. Rohit Bhagat" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 8 chars, 1 number)</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Min 8 chars, 1+ number" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.8rem;">
+          Register Account (Email Verification)
+        </button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" style="display:none;">
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+          Enter your registered email address and we'll dispatch a secure password reset link.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Email Address</label>
+          <input type="email" id="forgot-email" class="form-input" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:0.8rem;">
+          Send Reset Link
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p style="font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:0.5rem;">🍕 PizzaNow Full-Stack Platform</p>
+      <p>OIBSIP Level 3 Task 1 • Full-Stack Pizza Ordering &amp; Inventory Management System</p>
+      <p style="margin-top:0.75rem; color:var(--text-muted);">
+        Node.js • Express • JWT • Node-Cron • Nodemailer • Razorpay Test Mode • Live Stock Decrement
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

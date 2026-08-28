@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification — PizzaNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh;">
+
+  <div class="modal-content" style="max-width:440px; text-align:center; padding:3rem 2rem;">
+    <div id="verify-icon" style="font-size:3.5rem; margin-bottom:1rem;">⏳</div>
+    <h2 id="verify-title" style="font-size:1.5rem; font-weight:800; margin-bottom:0.75rem;">Verifying Email Address…</h2>
+    <p id="verify-desc" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:2rem;">
+      Please wait while we validate your activation token with the security server.
+    </p>
+    <a href="index.html" class="btn-primary" id="verify-btn" style="display:none; justify-content:center; width:100%;">
+      Go to PizzaNow Storefront 🍕
+    </a>
+  </div>
+
+  <script>
+    async function verify() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+
+      const icon = document.getElementById('verify-icon');
+      const title = document.getElementById('verify-title');
+      const desc = document.getElementById('verify-desc');
+      const btn = document.getElementById('verify-btn');
+
+      if (!token) {
+        icon.textContent = '❌';
+        title.textContent = 'Invalid Verification Link';
+        desc.textContent = 'No verification token provided in the URL.';
+        btn.style.display = 'inline-flex';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/auth/verify-email/${token}`);
+        const data = await res.json();
+        if (data.success) {
+          icon.textContent = '🎉';
+          title.textContent = 'Account Activated!';
+          desc.textContent = data.message || 'Your email has been verified. You can now log in and order delicious pizzas.';
+          btn.style.display = 'inline-flex';
+        } else {
+          icon.textContent = '⚠️';
+          title.textContent = 'Verification Failed';
+          desc.textContent = data.message || 'Token is invalid or has expired.';
+          btn.style.display = 'inline-flex';
+        }
+      } catch (err) {
+        icon.textContent = '⚠️';
+        title.textContent = 'Server Error';
+        desc.textContent = 'Failed to connect to verification server.';
+        btn.style.display = 'inline-flex';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', verify);
+  </script>
+</body>
+</html>
