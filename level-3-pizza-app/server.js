@@ -11,7 +11,7 @@ const inventoryRouter = require('./routes/inventory');
 const ordersRouter = require('./routes/orders');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5050;
 
 // Middleware
 app.use(cors());

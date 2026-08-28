@@ -92,7 +92,7 @@ async function checkInventoryThresholds(manualTrigger = false) {
                 ${itemsListHtml}
               </tbody>
             </table>
-            <p>Please log in to the <a href="http://localhost:5000/admin.html" style="color: #7c3aed; font-weight: bold;">Admin Inventory Dashboard</a> to update stock levels immediately.</p>
+            <p>Please log in to the <a href="http://localhost:5050/admin.html" style="color: #7c3aed; font-weight: bold;">Admin Inventory Dashboard</a> to update stock levels immediately.</p>
             <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
             <p style="font-size: 12px; color: #94a3b8;">Automated by node-cron & nodemailer background service.</p>
           </div>

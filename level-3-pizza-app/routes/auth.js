@@ -70,7 +70,7 @@ router.post('/register', async (req, res) => {
     // Send verification email
     try {
       const transporter = await getTransporter();
-      const verifyUrl = `http://localhost:5000/verify.html?token=${verificationToken}`;
+      const verifyUrl = `http://localhost:5050/verify.html?token=${verificationToken}`;
       const mailOptions = {
         from: '"PizzaNow Verification" <auth@pizzanow.com>',
         to: email,
@@ -230,7 +230,7 @@ router.post('/forgot-password', async (req, res) => {
     });
     writeDb(db);
 
-    const resetUrl = `http://localhost:5000/reset-password.html?token=${resetToken}`;
+    const resetUrl = `http://localhost:5050/reset-password.html?token=${resetToken}`;
     try {
       const transporter = await getTransporter();
       await transporter.sendMail({

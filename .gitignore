@@ -1,0 +1,6 @@
+node_modules/
+level-3-pizza-app/node_modules/
+level-3-pizza-app/data/database.json
+.env
+*.env
+.DS_Store
