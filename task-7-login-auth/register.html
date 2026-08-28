@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — AuthVault</title>
+  <meta name="description" content="Create an AuthVault account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="auth-logo-icon">🔐</span>
+      <h1>AuthVault</h1>
+      <p>Create your account</p>
+    </div>
+
+    <form class="auth-form" id="register-form" novalidate>
+
+      <!-- Alert messages -->
+      <div class="alert alert-error" id="register-error" role="alert"></div>
+      <div class="alert alert-success" id="register-success" role="status"></div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label class="form-label" for="reg-username">Username</label>
+        <input
+          type="text"
+          id="reg-username"
+          class="form-input"
+          placeholder="e.g. rohitbhagat"
+          maxlength="30"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email Address</label>
+        <input
+          type="email"
+          id="reg-email"
+          class="form-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="reg-password"
+            class="form-input"
+            placeholder="Min 8 chars, include a number"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-password" id="toggle-reg-pass" aria-label="Toggle password visibility">👁</button>
+        </div>
+        <!-- Password strength indicator -->
+        <div class="strength-wrap">
+          <div class="strength-bar">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <span class="strength-label" id="strength-label"></span>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label class="form-label" for="reg-confirm">Confirm Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="reg-confirm"
+            class="form-input"
+            placeholder="Repeat your password"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-password" id="toggle-reg-confirm" aria-label="Toggle confirm password visibility">👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="register-btn">Create Account</button>
+
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Log in here</a>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // ─── Registration Page Logic ───────────────────────────────────────────────
+    const form         = document.getElementById('register-form');
+    const usernameInput= document.getElementById('reg-username');
+    const emailInput   = document.getElementById('reg-email');
+    const passwordInput= document.getElementById('reg-password');
+    const confirmInput = document.getElementById('reg-confirm');
+    const submitBtn    = document.getElementById('register-btn');
+    const strengthFill = document.getElementById('strength-fill');
+    const strengthLbl  = document.getElementById('strength-label');
+
+    // Redirect if already logged in
+    if (isLoggedIn()) window.location.replace('dashboard.html');
+
+    // Password show/hide
+    document.getElementById('toggle-reg-pass').addEventListener('click', () => {
+      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('toggle-reg-confirm').addEventListener('click', () => {
+      confirmInput.type = confirmInput.type === 'password' ? 'text' : 'password';
+    });
+
+    // Live password strength
+    passwordInput.addEventListener('input', () => {
+      const score = getPasswordStrength(passwordInput.value);
+      const { label, color, width } = strengthLabel(score);
+      strengthFill.style.width = passwordInput.value ? width : '0%';
+      strengthFill.style.background = color;
+      strengthLbl.textContent = passwordInput.value ? label : '';
+      strengthLbl.style.color = color;
+    });
+
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError('register-error');
+      hideError('register-success');
+
+      const username = usernameInput.value.trim();
+      const email    = emailInput.value.trim();
+      const password = passwordInput.value;
+      const confirm  = confirmInput.value;
+
+      // ─── Validation ──────────────────────────────────────────────────────────
+      if (!username || !email || !password || !confirm) {
+        showError('register-error', '⚠️ All fields are required.');
+        return;
+      }
+
+      if (username.length < 3) {
+        showError('register-error', '⚠️ Username must be at least 3 characters.');
+        usernameInput.classList.add('input-error');
+        usernameInput.focus();
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        showError('register-error', '⚠️ Please enter a valid email address.');
+        emailInput.classList.add('input-error');
+        emailInput.focus();
+        return;
+      }
+
+      const pwError = validatePassword(password);
+      if (pwError) {
+        showError('register-error', `⚠️ ${pwError}`);
+        passwordInput.classList.add('input-error');
+        passwordInput.focus();
+        return;
+      }
+
+      if (password !== confirm) {
+        showError('register-error', '⚠️ Passwords do not match.');
+        confirmInput.classList.add('input-error');
+        confirmInput.focus();
+        return;
+      }
+
+      // ─── Duplicate check ──────────────────────────────────────────────────────
+      if (findUserByEmail(email)) {
+        showError('register-error', '⚠️ An account with this email already exists. Try logging in.');
+        emailInput.classList.add('input-error');
+        return;
+      }
+
+      // ─── Hash password & save user ────────────────────────────────────────────
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Creating account…';
+
+      const hashed = await hashPassword(password);
+
+      const users = getUsers();
+      users.push({
+        username,
+        email,
+        passwordHash: hashed,
+        registeredAt: new Date().toISOString()
+      });
+      saveUsers(users);
+
+      // ─── Success ──────────────────────────────────────────────────────────────
+      showSuccess('register-success', '✅ Account created! Redirecting to login…');
+      form.reset();
+      strengthFill.style.width = '0%';
+      strengthLbl.textContent = '';
+
+      setTimeout(() => window.location.replace('login.html'), 1800);
+    });
+
+    // Clear error styles on input
+    [usernameInput, emailInput, passwordInput, confirmInput].forEach(input => {
+      input.addEventListener('input', () => input.classList.remove('input-error'));
+    });
+  </script>
+</body>
+</html>

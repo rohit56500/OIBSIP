@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcPro — Browser Calculator</title>
+  <meta name="description" content="A clean, fully functional browser-based calculator with operator chaining, backspace, and division-by-zero protection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="calc-page-header">
+      <h1 class="page-title">CalcPro</h1>
+      <p class="page-subtitle">Browser-based arithmetic calculator</p>
+    </header>
+
+    <main class="calc-main">
+      <!-- Calculator Card -->
+      <div class="calculator" id="calculator" role="application" aria-label="Calculator">
+
+        <!-- Display -->
+        <div class="display-area">
+          <div class="expression-row" id="expression-display" aria-live="polite" aria-label="Expression"></div>
+          <div class="result-row" id="main-display" aria-live="polite" aria-label="Current value">0</div>
+        </div>
+
+        <!-- Button Grid (CSS Grid) -->
+        <div class="buttons-grid">
+
+          <!-- Row 1: Clear, +/-, %, Divide -->
+          <button class="btn btn-function" id="btn-clear" data-action="clear">C</button>
+          <button class="btn btn-function" id="btn-sign" data-action="sign">+/-</button>
+          <button class="btn btn-function" id="btn-percent" data-action="percent">%</button>
+          <button class="btn btn-operator" id="btn-divide" data-action="operator" data-operator="/">÷</button>
+
+          <!-- Row 2: 7, 8, 9, Multiply -->
+          <button class="btn btn-number" id="btn-7" data-action="number" data-value="7">7</button>
+          <button class="btn btn-number" id="btn-8" data-action="number" data-value="8">8</button>
+          <button class="btn btn-number" id="btn-9" data-action="number" data-value="9">9</button>
+          <button class="btn btn-operator" id="btn-multiply" data-action="operator" data-operator="*">×</button>
+
+          <!-- Row 3: 4, 5, 6, Subtract -->
+          <button class="btn btn-number" id="btn-4" data-action="number" data-value="4">4</button>
+          <button class="btn btn-number" id="btn-5" data-action="number" data-value="5">5</button>
+          <button class="btn btn-number" id="btn-6" data-action="number" data-value="6">6</button>
+          <button class="btn btn-operator" id="btn-subtract" data-action="operator" data-operator="-">−</button>
+
+          <!-- Row 4: 1, 2, 3, Add -->
+          <button class="btn btn-number" id="btn-1" data-action="number" data-value="1">1</button>
+          <button class="btn btn-number" id="btn-2" data-action="number" data-value="2">2</button>
+          <button class="btn btn-number" id="btn-3" data-action="number" data-value="3">3</button>
+          <button class="btn btn-operator" id="btn-add" data-action="operator" data-operator="+">+</button>
+
+          <!-- Row 5: 0 (wide), Decimal, Backspace, Equals -->
+          <button class="btn btn-number btn-wide" id="btn-0" data-action="number" data-value="0">0</button>
+          <button class="btn btn-number" id="btn-decimal" data-action="decimal">.</button>
+          <button class="btn btn-function" id="btn-backspace" data-action="backspace" aria-label="Backspace">⌫</button>
+          <button class="btn btn-equals" id="btn-equals" data-action="equals">=</button>
+
+        </div>
+      </div>
+
+      <!-- Keyboard hint -->
+      <p class="keyboard-hint">You can also use your keyboard to type numbers and operators.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

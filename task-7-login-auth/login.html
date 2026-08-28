@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AuthVault</title>
+  <meta name="description" content="Log in to your AuthVault account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <span class="auth-logo-icon">🔐</span>
+      <h1>AuthVault</h1>
+      <p>Welcome back — log in to continue</p>
+    </div>
+
+    <form class="auth-form" id="login-form" novalidate>
+
+      <!-- Alert -->
+      <div class="alert alert-error" id="login-error" role="alert"></div>
+      <div class="alert alert-success" id="login-success" role="status"></div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <input
+          type="email"
+          id="login-email"
+          class="form-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="login-password"
+            class="form-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" class="toggle-password" id="toggle-login-pass" aria-label="Toggle password visibility">👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="login-btn">Log In</button>
+
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // ─── Login Page Logic ──────────────────────────────────────────────────────
+    const form          = document.getElementById('login-form');
+    const emailInput    = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const submitBtn     = document.getElementById('login-btn');
+
+    // Redirect if already logged in
+    if (isLoggedIn()) window.location.replace('dashboard.html');
+
+    // Password show/hide
+    document.getElementById('toggle-login-pass').addEventListener('click', () => {
+      passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+    });
+
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError('login-error');
+      hideError('login-success');
+
+      const email    = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      // ─── Empty field validation ───────────────────────────────────────────────
+      if (!email || !password) {
+        showError('login-error', '⚠️ Please fill in both fields.');
+        if (!email) emailInput.classList.add('input-error');
+        if (!password) passwordInput.classList.add('input-error');
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        showError('login-error', '⚠️ Please enter a valid email address.');
+        emailInput.classList.add('input-error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging in…';
+
+      // ─── Hash the entered password and compare ────────────────────────────────
+      const hashed = await hashPassword(password);
+      const user   = findUserByEmail(email);
+
+      // Generic error message — does NOT reveal whether email or password is wrong
+      if (!user || user.passwordHash !== hashed) {
+        showError('login-error', '⚠️ Incorrect credentials. Please check your email and password.');
+        emailInput.classList.add('input-error');
+        passwordInput.classList.add('input-error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Log In';
+        return;
+      }
+
+      // ─── Success — create session ─────────────────────────────────────────────
+      setSession(user);
+      showSuccess('login-success', `✅ Welcome back, ${user.username}! Redirecting…`);
+      setTimeout(() => window.location.replace('dashboard.html'), 1200);
+    });
+
+    // Clear error styles on input
+    [emailInput, passwordInput].forEach(input => {
+      input.addEventListener('input', () => input.classList.remove('input-error'));
+    });
+  </script>
+</body>
+</html>

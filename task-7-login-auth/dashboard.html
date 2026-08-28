@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — AuthVault</title>
+  <meta name="description" content="AuthVault secure dashboard — accessible only after login.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="auth-card dashboard-card">
+
+    <div class="dash-header">
+      <div>
+        <div class="dash-title">🛡️ Dashboard</div>
+      </div>
+      <button class="btn-logout" id="logout-btn">Log Out</button>
+    </div>
+
+    <div class="dash-welcome">
+      <h2 id="welcome-msg">Welcome back!</h2>
+      <p>You are securely logged in to your AuthVault account.</p>
+    </div>
+
+    <div class="dash-info-grid">
+      <div class="dash-info-card">
+        <div class="info-label">Username</div>
+        <div class="info-value" id="dash-username">—</div>
+      </div>
+      <div class="dash-info-card">
+        <div class="info-label">Email</div>
+        <div class="info-value" id="dash-email">—</div>
+      </div>
+      <div class="dash-info-card">
+        <div class="info-label">Session Started</div>
+        <div class="info-value" id="dash-login-time">—</div>
+      </div>
+      <div class="dash-info-card">
+        <div class="info-label">Authentication</div>
+        <div class="info-value" style="color:#6ee7b7;">✓ SHA-256 Verified</div>
+      </div>
+    </div>
+
+    <div class="auth-footer" style="margin-top:1.5rem;">
+      <a href="../index.html">← Back to Showcase Hub</a>
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // ─── Dashboard — Protected Page ────────────────────────────────────────────
+    // Redirect to login if there is no active session
+    const session = getSession();
+    if (!session) {
+      window.location.replace('login.html');
+    } else {
+      // Populate dashboard with session data
+      document.getElementById('welcome-msg').textContent   = `Welcome back, ${session.username}! 👋`;
+      document.getElementById('dash-username').textContent = session.username;
+      document.getElementById('dash-email').textContent    = session.email;
+
+      const loginTime = new Date(session.loginTime);
+      document.getElementById('dash-login-time').textContent = loginTime.toLocaleTimeString('en-IN', {
+        hour: '2-digit', minute: '2-digit', hour12: true
+      });
+    }
+
+    // Logout — clears session and redirects to login
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      clearSession();
+      window.location.replace('login.html');
+    });
+  </script>
+</body>
+</html>

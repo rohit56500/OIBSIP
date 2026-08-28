@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — To-Do Manager</title>
+  <meta name="description" content="A clean, interactive to-do list app with pending/completed lists, edit, delete, timestamps, and localStorage persistence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">✅</span>
+        <h1 class="brand-name">TaskFlow</h1>
+      </div>
+      <p class="brand-sub">Stay organised, get things done.</p>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Add Task Input Row -->
+    <section class="add-task-section">
+      <div class="add-task-card">
+        <label for="task-input" class="sr-only">New task</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            placeholder="What do you need to do today?"
+            maxlength="120"
+            autocomplete="off"
+            aria-label="New task text"
+          >
+          <button id="add-task-btn" class="btn-add" aria-label="Add task">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg>
+            Add Task
+          </button>
+        </div>
+        <div class="char-count" id="char-count">0 / 120</div>
+      </div>
+    </section>
+
+    <!-- Task Lists -->
+    <div class="lists-wrapper">
+
+      <!-- Pending Tasks -->
+      <section class="task-list-section" id="pending-section">
+        <div class="list-header">
+          <div class="list-title-row">
+            <span class="list-dot dot-pending"></span>
+            <h2 class="list-title">Pending Tasks</h2>
+          </div>
+          <span class="task-count pending-count" id="pending-count">0 pending</span>
+        </div>
+
+        <ul class="task-list" id="pending-list" role="list" aria-label="Pending tasks"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="pending-empty">
+          <div class="empty-icon">🎉</div>
+          <p class="empty-msg">All caught up! Add a new task above.</p>
+        </div>
+      </section>
+
+      <!-- Completed Tasks -->
+      <section class="task-list-section" id="completed-section">
+        <div class="list-header">
+          <div class="list-title-row">
+            <span class="list-dot dot-completed"></span>
+            <h2 class="list-title">Completed</h2>
+          </div>
+          <div class="completed-header-actions">
+            <span class="task-count completed-count" id="completed-count">0 completed</span>
+            <button class="btn-clear-all" id="clear-all-btn" aria-label="Clear all completed tasks">Clear all</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="completed-list" role="list" aria-label="Completed tasks"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="completed-empty">
+          <div class="empty-icon">📋</div>
+          <p class="empty-msg">No completed tasks yet. Mark one done!</p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
