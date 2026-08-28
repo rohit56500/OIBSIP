@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThermoPulse — Precision Temperature Converter & Thermal Visualizer</title>
+  <meta name="description" content="Convert between Celsius, Fahrenheit, Kelvin, and Rankine in real time with dynamic physical bounds validation, formula breakdowns, and interactive thermometer visualization.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container nav-box">
+      <div class="brand">
+        <span class="brand-icon">🌡️</span>
+        <span class="brand-name">Thermo<span class="accent-text">Pulse</span></span>
+      </div>
+      <div class="header-tagline">
+        Precision Thermal Conversion Engine
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="container">
+      <div class="app-card-layout">
+        
+        <!-- Left Column: Converter Controls & Inputs -->
+        <section class="converter-panel" aria-label="Temperature conversion controls">
+          <div class="panel-header">
+            <h1 class="panel-title">Temperature Converter</h1>
+            <p class="panel-subtitle">Enter any temperature value and select the source scale.</p>
+          </div>
+
+          <!-- Input Group -->
+          <div class="control-group">
+            <label for="temp-input" class="input-label">Temperature Value</label>
+            <div class="input-box-wrapper">
+              <input 
+                type="text" 
+                id="temp-input" 
+                class="temp-input" 
+                placeholder="e.g. 25 or 98.6"
+                value="25"
+                autocomplete="off"
+                aria-describedby="input-error-msg"
+              >
+              <button type="button" id="clear-input-btn" class="clear-btn" title="Clear input" aria-label="Clear input">✕</button>
+            </div>
+            <!-- Error message for invalid input -->
+            <div id="input-error-msg" class="error-msg-box" role="alert" style="display: none;">
+              <span class="error-icon">⚠️</span>
+              <span class="error-text">Please enter a valid numeric value (e.g. -40, 0, 98.6).</span>
+            </div>
+          </div>
+
+          <!-- Unit Selector -->
+          <div class="control-group">
+            <span class="input-label">Select Source Unit</span>
+            <div class="unit-selector-pills" role="radiogroup" aria-label="Source temperature unit">
+              <label class="unit-pill">
+                <input type="radio" name="source-unit" value="celsius" checked>
+                <span class="pill-btn">
+                  <span class="unit-sym">°C</span>
+                  <span class="unit-name">Celsius</span>
+                </span>
+              </label>
+              <label class="unit-pill">
+                <input type="radio" name="source-unit" value="fahrenheit">
+                <span class="pill-btn">
+                  <span class="unit-sym">°F</span>
+                  <span class="unit-name">Fahrenheit</span>
+                </span>
+              </label>
+              <label class="unit-pill">
+                <input type="radio" name="source-unit" value="kelvin">
+                <span class="pill-btn">
+                  <span class="unit-sym">K</span>
+                  <span class="unit-name">Kelvin</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="control-group">
+            <span class="input-label">Quick Physical Presets</span>
+            <div class="preset-chips">
+              <button type="button" class="preset-chip" data-val="-273.15" data-unit="celsius">❄️ Absolute Zero</button>
+              <button type="button" class="preset-chip" data-val="0" data-unit="celsius">🧊 Water Freezes (0°C)</button>
+              <button type="button" class="preset-chip" data-val="21" data-unit="celsius">🏠 Room Temp (21°C)</button>
+              <button type="button" class="preset-chip" data-val="37" data-unit="celsius">🧬 Human Body (37°C)</button>
+              <button type="button" class="preset-chip" data-val="100" data-unit="celsius">🔥 Water Boils (100°C)</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-btn-row">
+            <button type="button" id="convert-btn" class="btn btn-primary">
+              <span>Calculate Conversion</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+
+          <!-- Absolute Zero Edge Case Warning Toast -->
+          <div id="absolute-zero-warning" class="warning-banner" role="alert" style="display: none;">
+            <div class="warning-icon">⛔</div>
+            <div class="warning-text">
+              <strong>Physical Limit Violation (Absolute Zero):</strong>
+              <p>Nothing in the physical universe can be colder than 0 Kelvin (−273.15°C / −459.67°F). Calculations below this threshold are theoretical.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Simultaneous Results & Visualizer -->
+        <section class="results-panel" aria-label="Conversion results and thermal visualizer">
+          
+          <!-- Visualizer Card -->
+          <div class="visualizer-card">
+            <div class="vis-header">
+              <span class="vis-title">Live Thermal Spectrum</span>
+              <span id="thermal-state-badge" class="state-badge badge-room">Room Comfort</span>
+            </div>
+            
+            <div class="thermometer-visual-wrapper">
+              <div class="thermometer-graphic">
+                <div class="glass-tube">
+                  <div id="mercury-fill" class="mercury-fill" style="height: 48%;"></div>
+                  <div class="tube-ticks">
+                    <span class="tick tick-100">100°C</span>
+                    <span class="tick tick-50">50°C</span>
+                    <span class="tick tick-20">20°C</span>
+                    <span class="tick tick-0">0°C</span>
+                    <span class="tick tick-neg">-50°C</span>
+                  </div>
+                </div>
+                <div class="glass-bulb">
+                  <div id="bulb-fill" class="bulb-fill"></div>
+                </div>
+              </div>
+
+              <div class="vis-summary">
+                <div class="vis-temp-display">
+                  <span id="hero-temp-val" class="vis-large-val">25.00</span>
+                  <span id="hero-temp-unit" class="vis-large-unit">°C</span>
+                </div>
+                <p id="vis-description" class="vis-context-text">
+                  Standard room temperature. Comfortable ambient living condition.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simultaneous Multi-Unit Results Grid -->
+          <div class="results-grid">
+            <!-- Celsius Result -->
+            <div class="result-card" id="card-celsius">
+              <div class="card-top">
+                <span class="scale-label">Celsius Scale</span>
+                <button type="button" class="copy-btn" data-target="res-celsius" title="Copy value">📋</button>
+              </div>
+              <div class="card-val-row">
+                <span id="res-celsius" class="result-val">25.00</span>
+                <span class="result-unit">°C</span>
+              </div>
+              <div class="card-footer-formula">Water: 0°C freeze / 100°C boil</div>
+            </div>
+
+            <!-- Fahrenheit Result -->
+            <div class="result-card" id="card-fahrenheit">
+              <div class="card-top">
+                <span class="scale-label">Fahrenheit Scale</span>
+                <button type="button" class="copy-btn" data-target="res-fahrenheit" title="Copy value">📋</button>
+              </div>
+              <div class="card-val-row">
+                <span id="res-fahrenheit" class="result-val">77.00</span>
+                <span class="result-unit">°F</span>
+              </div>
+              <div class="card-footer-formula">Water: 32°F freeze / 212°F boil</div>
+            </div>
+
+            <!-- Kelvin Result -->
+            <div class="result-card" id="card-kelvin">
+              <div class="card-top">
+                <span class="scale-label">Kelvin Scale</span>
+                <button type="button" class="copy-btn" data-target="res-kelvin" title="Copy value">📋</button>
+              </div>
+              <div class="card-val-row">
+                <span id="res-kelvin" class="result-val">298.15</span>
+                <span class="result-unit">K</span>
+              </div>
+              <div class="card-footer-formula">SI Base: 0 K absolute zero</div>
+            </div>
+
+            <!-- Rankine Result -->
+            <div class="result-card" id="card-rankine">
+              <div class="card-top">
+                <span class="scale-label">Rankine Scale</span>
+                <button type="button" class="copy-btn" data-target="res-rankine" title="Copy value">📋</button>
+              </div>
+              <div class="card-val-row">
+                <span id="res-rankine" class="result-val">536.67</span>
+                <span class="result-unit">°R</span>
+              </div>
+              <div class="card-footer-formula">Thermodynamic absolute °F</div>
+            </div>
+          </div>
+
+          <!-- Formula Step-by-Step Breakdown -->
+          <div class="formula-breakdown-card">
+            <h3 class="formula-title">📐 Mathematical Derivation</h3>
+            <div id="formula-text" class="formula-math">
+              (25°C × 9/5) + 32 = 77.00°F &nbsp;|&nbsp; 25°C + 273.15 = 298.15 K
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    Copied to clipboard!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

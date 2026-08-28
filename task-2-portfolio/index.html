@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohit Bhagat — Frontend Developer & Web Engineer</title>
+  <meta name="description" content="Portfolio of Rohit Bhagat, Frontend Developer and Web Engineer skilled in HTML5, CSS3, JavaScript, and modern responsive design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="portfolio-header" id="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="nav-brand" id="brand-link">
+        <span class="brand-badge">RB</span>
+        <span class="brand-title">Rohit<span class="accent-text">Bhagat</span></span>
+      </a>
+
+      <nav class="portfolio-nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-item">About</a></li>
+          <li><a href="#skills" class="nav-item">Skills</a></li>
+          <li><a href="#projects" class="nav-item">Projects</a></li>
+          <li><a href="#experience" class="nav-item">Experience</a></li>
+          <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="#contact" class="btn btn-outline-glow">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Profile Section -->
+    <section class="hero-section" id="hero">
+      <div class="hero-backdrop-glow glow-1"></div>
+      <div class="hero-backdrop-glow glow-2"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-text-content">
+          <div class="status-pill">
+            <span class="status-indicator-dot"></span>
+            <span>Available for select consulting & full-time roles</span>
+          </div>
+
+          <h1 class="hero-heading">
+            Hi, I'm <span class="gradient-text">Rohit Bhagat</span>.<br>
+            Building high-impact web & AI products.
+          </h1>
+
+          <p class="hero-role-lead">
+            Aspiring Frontend Developer &amp; Web Engineer passionate about building responsive, visually polished web applications with clean, maintainable code.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Work</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-glass">
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-social-links">
+            <span class="social-label">Find me on:</span>
+            <div class="social-icons-group">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X Twitter">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Avatar & Interactive Profile Card -->
+        <div class="hero-visual-col">
+          <div class="avatar-card-wrapper">
+            <div class="avatar-glow-ring"></div>
+            <div class="avatar-card">
+              <div class="avatar-image-frame">
+                <!-- SVG Stylized Dev Avatar -->
+                <svg viewBox="0 0 200 200" class="avatar-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="100" fill="url(#avatar-grad-bg)"/>
+                  <path d="M100 40C77.9086 40 60 57.9086 60 80C60 102.091 77.9086 120 100 120C122.091 120 140 102.091 140 80C140 57.9086 122.091 40 100 40Z" fill="#F8FAFC"/>
+                  <path d="M36 175C36 141.863 64.6569 115 97.794 115H102.206C135.343 115 164 141.863 164 175V200H36V175Z" fill="#E2E8F0"/>
+                  <path d="M78 85C78 85 86 98 100 98C114 98 122 85 122 85" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="82" cy="72" r="6" fill="#0F172A"/>
+                  <circle cx="118" cy="72" r="6" fill="#0F172A"/>
+                  <defs>
+                    <linearGradient id="avatar-grad-bg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#10B981"/>
+                      <stop offset="0.5" stop-color="#06B6D4"/>
+                      <stop offset="1" stop-color="#6366F1"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="avatar-details">
+                <div class="avatar-name">Rohit Bhagat</div>
+                <div class="avatar-title">Frontend Developer &amp; Web Engineer</div>
+                <div class="avatar-stats-row">
+                  <div class="stat-pill">
+                    <span class="stat-digit">6+</span>
+                    <span class="stat-label">Yrs Exp</span>
+                  </div>
+                  <div class="stat-pill">
+                    <span class="stat-digit">35+</span>
+                    <span class="stat-label">Shipped</span>
+                  </div>
+                  <div class="stat-pill">
+                    <span class="stat-digit">99.9%</span>
+                    <span class="stat-label">Quality</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-top-right">
+                <span class="badge-icon">⚡</span>
+                <span class="badge-text">React &amp; Node Expert</span>
+              </div>
+              <div class="floating-badge badge-bottom-left">
+                <span class="badge-icon">🛡️</span>
+                <span class="badge-text">Clean Code Advocate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-badge-wrap">
+          <span class="section-tag">ABOUT ME</span>
+        </div>
+        <h2 class="section-heading">Crafting polished software with precision & passion</h2>
+
+        <div class="about-grid">
+          <div class="about-story-col">
+            <p class="about-lead">
+              I am a passionate and dedicated frontend developer with a strong foundation in HTML5, CSS3, and JavaScript, focused on building clean, responsive, and visually engaging web experiences.
+            </p>
+            <p class="about-text">
+              My core background is in frontend development — building pixel-perfect layouts with Flexbox and Grid, crafting interactive UIs with Vanilla JavaScript, and applying modern design principles to deliver professional-quality web pages and applications.
+            </p>
+            <p class="about-text">
+              When I'm not coding, I enjoy exploring new design trends, working on personal web projects, and continuously improving my skills through hands-on practice and online learning.
+            </p>
+
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="hl-icon">📍</span>
+                <div>
+                  <div class="hl-title">Location</div>
+                  <div class="hl-desc">Nepal (Open to Remote Internships)</div>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="hl-icon">🎓</span>
+                <div>
+                  <div class="hl-title">Education</div>
+                  <div class="hl-desc">Bachelor's in Computer Science / IT</div>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="hl-icon">💼</span>
+                <div>
+                  <div class="hl-title">Specialization</div>
+                  <div class="hl-desc">Frontend Development &amp; Responsive Web Design</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual-col">
+            <div class="code-terminal-card">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <span class="tdot red"></span>
+                  <span class="tdot yellow"></span>
+                  <span class="tdot green"></span>
+                </div>
+                <span class="terminal-title">alex_rivera_profile.json</span>
+              </div>
+              <pre class="terminal-code"><code>{
+  <span class="k">"developer"</span>: <span class="s">"Alex Rivera"</span>,
+  <span class="k">"focus"</span>: [
+    <span class="s">"High-concurrency Web Apps"</span>,
+    <span class="s">"Fluid Micro-interactions"</span>,
+    <span class="s">"Distributed Cloud APIs"</span>
+  ],
+  <span class="k">"corePrinciples"</span>: {
+    <span class="k">"design"</span>: <span class="s">"Aesthetic & Accessible"</span>,
+    <span class="k">"architecture"</span>: <span class="s">"Resilient & Typed"</span>,
+    <span class="k">"performance"</span>: <span class="s">"Sub-100ms Responses"</span>
+  },
+  <span class="k">"currentObsession"</span>: <span class="s">"Edge Computing & LLM RAG"</span>
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-badge-wrap text-center">
+          <span class="section-tag">TECHNICAL ARSENAL</span>
+        </div>
+        <h2 class="section-heading text-center">Skills &amp; Technologies</h2>
+        <p class="section-sub text-center">
+          A comprehensive toolkit honed across production deployments, high-scale services, and modern design systems.
+        </p>
+
+        <div class="skills-grid">
+          <!-- Skill Category 1: Frontend -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <div class="cat-icon cat-cyan">💻</div>
+              <div>
+                <h3 class="cat-title">Frontend &amp; UI</h3>
+                <span class="cat-count">7 Core Competencies</span>
+              </div>
+            </div>
+            <div class="skill-pills-list">
+              <div class="skill-pill">
+                <span class="skill-name">HTML5 / Semantic Web</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">CSS3 / Flexbox &amp; Grid</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">TypeScript</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">React.js &amp; Next.js</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">TailwindCSS / Vanilla CSS</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category 2: Backend -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <div class="cat-icon cat-emerald">⚡</div>
+              <div>
+                <h3 class="cat-title">Backend &amp; APIs</h3>
+                <span class="cat-count">6 Core Competencies</span>
+              </div>
+            </div>
+            <div class="skill-pills-list">
+              <div class="skill-pill">
+                <span class="skill-name">Node.js &amp; Express</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">RESTful &amp; GraphQL APIs</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">PostgreSQL &amp; Prisma</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">MongoDB &amp; Redis Cache</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">JWT &amp; OAuth Authentication</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">Python &amp; FastAPI</span>
+                <span class="skill-level">Intermediate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Category 3: DevOps & Architecture -->
+          <div class="skill-category-card">
+            <div class="category-header">
+              <div class="cat-icon cat-purple">🚀</div>
+              <div>
+                <h3 class="cat-title">DevOps &amp; Workflow</h3>
+                <span class="cat-count">6 Core Competencies</span>
+              </div>
+            </div>
+            <div class="skill-pills-list">
+              <div class="skill-pill">
+                <span class="skill-name">Git &amp; GitHub Actions CI/CD</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">Docker &amp; Containers</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">AWS (S3, Lambda, CloudFront)</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">Vercel &amp; Edge Functions</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">Jest &amp; Cypress Testing</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-pill">
+                <span class="skill-name">Figma UI/UX Prototyping</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-badge-wrap text-center">
+          <span class="section-tag">SELECTED WORKS</span>
+        </div>
+        <h2 class="section-heading text-center">Featured Projects</h2>
+        <p class="section-sub text-center">
+          Real-world applications showcasing scalable architecture, clean codebase, and intuitive user experiences.
+        </p>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-preview preview-gradient-1">
+              <div class="preview-badge">Featured Case Study</div>
+              <div class="preview-mockup-graphic">
+                <div class="mini-browser-bar">
+                  <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                </div>
+                <div class="mini-app-screen">
+                  <div class="screen-stat">⚡ 99.8% Speed Index</div>
+                  <div class="screen-graph">
+                    <span class="bar bar-1"></span>
+                    <span class="bar bar-2"></span>
+                    <span class="bar bar-3"></span>
+                    <span class="bar bar-4"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">TypeScript</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Supabase</span>
+              </div>
+
+              <h3 class="project-title">CloudPulse — Telemetry Observability Suite</h3>
+              <p class="project-description">
+                A real-time microservices monitoring dashboard with anomaly detection alerts, live socket telemetry streaming, and automated query optimization suggestions.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>View Source</span>
+                </a>
+                <a href="#projects" class="btn-link live-link">
+                  <span>Live Preview</span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-preview preview-gradient-2">
+              <div class="preview-badge">Production App</div>
+              <div class="preview-mockup-graphic">
+                <div class="mini-browser-bar">
+                  <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                </div>
+                <div class="mini-app-screen">
+                  <div class="screen-stat">🤖 Generative Canvas</div>
+                  <div class="screen-chat">
+                    <div class="chat-bubble left">Explain async queue...</div>
+                    <div class="chat-bubble right">Here is the architecture breakdown &rarr;</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">OpenAI API</span>
+              </div>
+
+              <h3 class="project-title">Synthetix AI — Collaborative Workflow Workspace</h3>
+              <p class="project-description">
+                An intelligent multi-agent collaborative workspace enabling engineering teams to query codebases, generate automated unit tests, and synthesize documentation.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>View Source</span>
+                </a>
+                <a href="#projects" class="btn-link live-link">
+                  <span>Live Preview</span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-preview preview-gradient-3">
+              <div class="preview-badge">Open Source</div>
+              <div class="preview-mockup-graphic">
+                <div class="mini-browser-bar">
+                  <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                </div>
+                <div class="mini-app-screen">
+                  <div class="screen-stat">📦 npm: 45k+ weekly</div>
+                  <div class="screen-code-snippet">
+                    npm i @alexr/canvas-flow
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">WebGL</span>
+                <span class="tag">Zero-Dep</span>
+              </div>
+
+              <h3 class="project-title">CanvasFlow — Interactive Node Graph Engine</h3>
+              <p class="project-description">
+                A zero-dependency 60fps graph layout engine supporting infinite zooming, drag-and-drop connectors, and custom shader visualizers.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>View Source</span>
+                </a>
+                <a href="#projects" class="btn-link live-link">
+                  <span>Live Demo</span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-preview preview-gradient-4">
+              <div class="preview-badge">FinTech Tool</div>
+              <div class="preview-mockup-graphic">
+                <div class="mini-browser-bar">
+                  <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+                </div>
+                <div class="mini-app-screen">
+                  <div class="screen-stat">💳 Micro-Billing Engine</div>
+                  <div class="screen-bar-wrap">
+                    <div class="prog-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">Stripe SDK</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Docker</span>
+              </div>
+
+              <h3 class="project-title">PayStream — High-Throughput Subscriptions Gateway</h3>
+              <p class="project-description">
+                Distributed billing webhook receiver handling 10,000+ payment transactions per second with idempotent retry logic and invoice generation.
+              </p>
+
+              <div class="project-actions">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                  <span>View Source</span>
+                </a>
+                <a href="#projects" class="btn-link live-link">
+                  <span>Live Preview</span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience / Career Section -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-badge-wrap text-center">
+          <span class="section-tag">CAREER JOURNEY</span>
+        </div>
+        <h2 class="section-heading text-center">Professional Experience</h2>
+
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="role-title">Frontend Developer Intern</h3>
+                <span class="company-name">Oasis Infobyte (OIBSIP)</span>
+                <span class="role-period">2026 &mdash; Present</span>
+              </div>
+              <p class="role-summary">
+                Building production-grade landing pages, personal portfolios, and interactive JavaScript tools as part of the OIBSIP Frontend Web Development internship track.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="role-title">Web Development Enthusiast</h3>
+                <span class="company-name">Self-Learning &amp; Personal Projects</span>
+                <span class="role-period">2024 &mdash; 2026</span>
+              </div>
+              <p class="role-summary">
+                Designed and built multiple personal web projects focused on responsive layouts, CSS animations, and Vanilla JavaScript interactivity — consistently applying best practices for clean code and UI/UX.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="role-title">Student &amp; Aspiring Developer</h3>
+                <span class="company-name">College / University</span>
+                <span class="role-period">2022 &mdash; 2025</span>
+              </div>
+              <p class="role-summary">
+                Pursued a degree in Computer Science/IT while building a strong foundation in programming fundamentals, data structures, web technologies, and software development methodologies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card-box">
+          <div class="contact-header-content">
+            <span class="section-tag">LET'S CONNECT</span>
+            <h2 class="contact-title">Let's connect or collaborate!</h2>
+            <p class="contact-desc">
+              Whether you want to discuss a new product build, technical architecture, or full-time opportunities, my inbox is always open.
+            </p>
+
+            <div class="contact-direct-info">
+              <div class="c-info-item">
+                <span class="c-icon">✉️</span>
+                <div>
+                  <div class="c-label">Email Me Directly</div>
+                  <a href="mailto:rohitbhagat@example.com" class="c-val">rohitbhagat@example.com</a>
+                </div>
+              </div>
+              <div class="c-info-item">
+                <span class="c-icon">🌐</span>
+                <div>
+                  <div class="c-label">Location</div>
+                  <span class="c-val">Nepal (NPT / UTC+5:45)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <form class="contact-form" id="portfolio-contact-form" onsubmit="event.preventDefault(); document.getElementById('form-feedback').style.display='block'; this.reset();">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="jane@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" name="message" rows="4" class="form-textarea" placeholder="Tell me about your project goals, scope, and timeline..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="contact-submit-btn">
+              <span>Send Message</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+
+            <div id="form-feedback" class="form-success-alert" style="display: none;">
+              ✓ Thank you! Your message has been sent successfully. I'll get back to you within 24 hours.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="portfolio-footer">
+    <div class="container footer-content">
+      <div class="footer-copy">
+        <p>&copy; 2026 Rohit Bhagat. Built with HTML5 &amp; CSS3 as part of the OIBSIP Internship Track.</p>
+      </div>
+      <div class="footer-social-strip">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep">•</span>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep">•</span>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+        <span class="sep">•</span>
+        <a href="#hero">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
